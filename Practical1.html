@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 1 - Client-Server & HTTP</title>
+</head>
+<body>
+
+    <h2>Practical 1: Client-Server Architecture and HTTP DevTools</h2>
+    <p><b>Aim:</b> To study Client-Server Architecture and observe HTTP requests and responses using Browser Developer Tools.</p>
+    <hr>
+
+    <h3>1. Client-Server Architecture</h3>
+    <p>
+        In client-server architecture, the client (a web browser like Chrome) sends a request over the internet to a web server, and the server sends back the requested webpage files (HTML, CSS, images, etc.).
+    </p>
+    <ul>
+        <li><b>Client:</b> Sends requests using HTTP/HTTPS and displays the received webpage to the user.</li>
+        <li><b>Server:</b> Stores website files, processes incoming requests, and returns a response with a status code.</li>
+        <li><b>DNS:</b> Converts the domain name (like chitkara.edu.in) into the server's IP address.</li>
+    </ul>
+
+    <h3>2. How I Observed HTTP in Chrome DevTools</h3>
+    <ol>
+        <li>Opened Chrome and pressed <b>F12</b> to open Developer Tools.</li>
+        <li>Clicked on the <b>Network</b> tab.</li>
+        <li>Opened <code>https://www.chitkara.edu.in</code> and refreshed the page using <code>Ctrl + R</code>.</li>
+        <li>Clicked on the first request in the list to check the Headers and Response tabs.</li>
+    </ol>
+
+    <h3>3. Observations</h3>
+
+    <h4>HTTP Methods</h4>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Method</th>
+            <th>Use</th>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>Used to fetch a webpage or file from the server.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>Used to send form data (like login details) to the server.</td>
+        </tr>
+        <tr>
+            <td>PUT</td>
+            <td>Used to update existing data on the server.</td>
+        </tr>
+        <tr>
+            <td>DELETE</td>
+            <td>Used to delete a resource from the server.</td>
+        </tr>
+    </table>
+
+    <h4>HTTP Status Codes</h4>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Code</th>
+            <th>Meaning</th>
+        </tr>
+        <tr>
+            <td>200 OK</td>
+            <td>Request worked and the page loaded properly.</td>
+        </tr>
+        <tr>
+            <td>301 / 302</td>
+            <td>Page redirected to another URL.</td>
+        </tr>
+        <tr>
+            <td>404 Not Found</td>
+            <td>Requested page or file does not exist on the server.</td>
+        </tr>
+        <tr>
+            <td>500 Internal Server Error</td>
+            <td>Something went wrong on the server side.</td>
+        </tr>
+    </table>
+
+    <h4>Sample Request &amp; Response Details</h4>
+    <pre>
+Request URL: https://www.chitkara.edu.in/
+Request Method: GET
+Status Code: 200 OK
+Content-Type: text/html; charset=UTF-8
+    </pre>
+
+    <h3>4. Result</h3>
+    <p>Observed live HTTP requests, methods, headers, and status codes in Chrome Developer Tools.</p>
+
+    <hr>
+    <p>Name: Krishita Sharma | Roll No: 2610990506 </p>
+
+</body>
+</html>
