@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 6 - Student Registration Portal</title>
+</head>
+<body>
+
+    <!-- Practical Aim -->
+    <p><b>Practical 6 | Aim:</b> Create an HTML5 student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</p>
+    <hr>
+
+    <h1>Chitkara University — Online Student Registration Portal</h1>
+    <p>Fill in the details below to complete your semester registration.</p>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend><b>Personal &amp; Account Details</b></legend>
+
+            <p>
+                <label for="fullname">Full Name:</label><br>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" size="35">
+            </p>
+
+            <p>
+                <label for="rollno">University Roll Number:</label><br>
+                <input type="text" id="rollno" name="rollno" placeholder="e.g., 2610990001" size="35">
+            </p>
+
+            <p>
+                <label for="email">Chitkara Email ID:</label><br>
+                <input type="email" id="email" name="email" placeholder="yourid@chitkara.edu.in" size="35">
+            </p>
+
+            <p>
+                <label for="password">Portal Password:</label><br>
+                <input type="password" id="password" name="password" placeholder="Create a password" size="35">
+            </p>
+
+            <p>
+                Gender:<br>
+                <input type="radio" id="male" name="gender" value="Male">
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender" value="Female">
+                <label for="female">Female</label>
+
+                <input type="radio" id="other" name="gender" value="Other">
+                <label for="other">Other</label>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend><b>Academic Preferences</b></legend>
+
+            <p>
+                <label for="branch">Select Department / Branch:</label><br>
+                <select id="branch" name="branch">
+                    <option value="">-- Choose Your Branch --</option>
+                    <option value="cse">B.E. Computer Science &amp; Engineering (CSE)</option>
+                    <option value="cse-ai">B.E. CSE (Artificial Intelligence)</option>
+                    <option value="ece">B.E. Electronics &amp; Communication (ECE)</option>
+                    <option value="me">B.E. Mechanical Engineering (ME)</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="semester">Select Semester:</label><br>
+                <select id="semester" name="semester">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                </select>
+            </p>
+
+            <p>
+                Elective Subjects / Clubs Interested In:<br>
+                <input type="checkbox" id="webdev" name="interests" value="Web Development">
+                <label for="webdev">Web Development</label><br>
+
+                <input type="checkbox" id="coding" name="interests" value="Competitive Coding">
+                <label for="coding">Competitive Coding</label><br>
+
+                <input type="checkbox" id="robotics" name="interests" value="Robotics">
+                <label for="robotics">Robotics &amp; IoT</label><br>
+
+                <input type="checkbox" id="sports" name="interests" value="Sports">
+                <label for="sports">University Sports</label>
+            </p>
+
+            <p>
+                <label for="address">Permanent Address:</label><br>
+                <textarea id="address" name="address" rows="4" cols="40" placeholder="Enter your complete residential address..."></textarea>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Submit and Reset Buttons -->
+        <button type="submit">Register Student</button>
+        <button type="reset">Clear Form</button>
+    </form>
+
+    <hr>
+    <p><small>Submitted by: Krishita Sharma | Roll No: 2610990506</small></p>
+
+</body>
+</html>
