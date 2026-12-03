@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 8 - CSS3 Selectors & Styling</title>
+
+    <!-- Internal CSS -->
+    <style>
+        /* Element Selectors */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            color: #222222;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #b71c1c;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1a237e;
+            border-bottom: 2px solid #1a237e;
+            padding-bottom: 4px;
+        }
+
+        /* ID Selector */
+        #main-header {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            border-left: 5px solid #b71c1c;
+            margin-bottom: 20px;
+        }
+
+        /* Class Selectors */
+        .card {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            margin-bottom: 18px;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+        }
+
+        .highlight {
+            background-color: #fff8e1;
+            color: #e65100;
+            font-weight: bold;
+            padding: 2px 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1a237e;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        /* Pseudo-class Selector */
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Descendant Selector */
+        .skills-list li {
+            color: #004d40;
+            margin-bottom: 6px;
+        }
+
+        footer {
+            text-align: center;
+            color: #555555;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Practical Aim -->
+    <p style="background-color: #e8eaf6; padding: 8px; border-radius: 4px;">
+        <b>Practical 8 | Aim:</b> Apply CSS3 styling (Inline, Internal CSS, Selectors, Colors, Fonts, and Borders) to enhance webpage presentation.
+    </p>
+
+    <div id="main-header">
+        <h1>Student Portfolio &amp; Course Page</h1>
+        <p style="text-align: center; color: #555555;">B.E. Computer Science &amp; Engineering — Chitkara University</p>
+    </div>
+
+    <div class="card">
+        <h2>1. About Me</h2>
+        <p>
+            Hello! I am <span class="highlight">Krishita Sharma</span>, a first-year CSE student exploring web design using <b>HTML5</b> and <b>CSS3</b>. This section uses a CSS class selector (<code>.card</code>) for clean spacing and borders.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>2. Technical Skills</h2>
+        <ul class="skills-list">
+            <li>HTML5 Semantic Structure &amp; Forms</li>
+            <li>CSS3 Selectors, Colors, Fonts &amp; Backgrounds</li>
+            <li>C Programming Fundamentals</li>
+            <li>Git &amp; GitHub Repository Management</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>3. Quick Links</h2>
+        <p>Hover over the button below to see the CSS <code>:hover</code> pseudo-class effect:</p>
+        <a href="https://github.com/krishita0506becse26-stack/IWT" target="_blank" class="btn">Visit My GitHub</a>
+    </div>
+
+    <footer>
+        <hr>
+        <p>Submitted by: Krishita Sharma | Roll No: 2610990506</p>
+    </footer>
+
+</body>
+</html>
