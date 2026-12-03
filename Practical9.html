@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 9 - CSS Box Model</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f2f5;
+            color: #222222;
+            margin: 20px;
+        }
+
+        .aim-banner {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1565c0;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        /* Outer container demonstrating margin and border */
+        .outer-wrapper {
+            width: 85%;
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 3px solid #333333;
+        }
+
+        /* Individual Box Model Demonstration Cards */
+        .box-demo {
+            width: 100%;
+            background-color: #fffde7;
+            border: 4px dashed #f57f17;
+            padding: 25px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .content-inner {
+            background-color: #c8e6c9;
+            border: 2px solid #2e7d32;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Side-by-side comparison boxes */
+        .box-standard {
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #c62828;
+            background-color: #ffebee;
+            margin: 15px 0;
+            box-sizing: content-box;
+        }
+
+        .box-border {
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #2e7d32;
+            background-color: #e8f5e9;
+            margin: 15px 0;
+            box-sizing: border-box;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #555555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Practical Aim -->
+    <div class="aim-banner">
+        <b>Practical 9 | Aim:</b> Design a webpage demonstrating the CSS Box Model (Content, Padding, Border, Margin, and box-sizing property).
+    </div>
+
+    <h1>CSS Box Model Demonstration</h1>
+
+    <div class="outer-wrapper">
+        <h2>1. Layers of the CSS Box Model</h2>
+        <p>Every HTML element is treated as a rectangular box made up of four layers from inside out:</p>
+
+        <div class="box-demo">
+            <p><b>Margin &amp; Border Layer:</b> Outer spacing (margin) separates this box from other elements, and the dashed line shows the <code>4px border</code>.</p>
+            <div class="content-inner">
+                <b>Padding &amp; Content Layer</b><br>
+                The green area inside the solid border is the <code>15px padding</code> surrounding the actual text content.
+            </div>
+        </div>
+
+        <h2>2. Comparing <code>content-box</code> vs <code>border-box</code></h2>
+        <p>Both boxes below have <code>width: 300px</code>, <code>padding: 20px</code>, and <code>border: 5px</code>:</p>
+
+        <div class="box-standard">
+            <b>box-sizing: content-box</b><br>
+            Total rendered width = 300 + 40 (padding) + 10 (border) = <b>350px</b>.
+        </div>
+
+        <div class="box-border">
+            <b>box-sizing: border-box</b><br>
+            Total rendered width stays exactly <b>300px</b> (padding &amp; border included inside width).
+        </div>
+    </div>
+
+    <footer>
+        <hr>
+        <p>Submitted by: Krishita Sharma | Roll No: 2610990506</p>
+    </footer>
+
+</body>
+</html>
