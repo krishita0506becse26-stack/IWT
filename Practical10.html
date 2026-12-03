@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 10 - CSS Flexbox & Responsive Layout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        .aim-bar {
+            background-color: #e8f5e9;
+            border-bottom: 2px solid #2e7d32;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        /* Flexbox Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a237e;
+            color: #ffffff;
+            padding: 15px 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #283593;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 10px;
+        }
+
+        /* Flex Card Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card {
+            flex: 1 1 280px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #1a237e;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: #1a237e;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* Media Query for Mobile Screens */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Practical Aim -->
+    <div class="aim-bar">
+        <b>Practical 10 | Aim:</b> Build a responsive webpage layout using CSS3 Flexbox (<code>display: flex</code>, <code>justify-content</code>, <code>flex-wrap</code>) and Media Queries.
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo"><b>CSE Web Portal</b></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero" id="home">
+        <h1>Responsive Web Design with Flexbox</h1>
+        <p>Resize the browser window to see the navigation bar and cards adapt automatically.</p>
+    </header>
+
+    <!-- Main Flex Cards -->
+    <main class="container" id="modules">
+        <h2>Course Modules</h2>
+        <div class="card-row">
+            <div class="card">
+                <h3>1. HTML5 Structure</h3>
+                <p>Learn semantic tags, tables, multimedia elements, and built-in form validation attributes.</p>
+            </div>
+            <div class="card">
+                <h3>2. CSS3 &amp; Flexbox</h3>
+                <p>Style webpages using the box model, flexbox alignment, transitions, and responsive media queries.</p>
+            </div>
+            <div class="card">
+                <h3>3. Bootstrap 5</h3>
+                <p>Use the 12-column grid system, responsive navbars, cards, and modals for rapid UI development.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Submitted by: Krishita Sharma | Roll No: 2610990506 | Course: 26CSE0106</p>
+    </footer>
+
+</body>
+</html>
