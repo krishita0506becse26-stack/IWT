@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Transforms, Transitions &amp; Keyframes Showcase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .wrapper {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       1. @KEYFRAMES ANIMATIONS
+       ========================================================= */
+
+    /* Entrance slide-up and fade for header */
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Continuous gentle floating animation for badge/icon */
+    @keyframes floatBadge {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(2deg);
+      }
+    }
+
+    /* Subtle pulsing glow ring around primary CTA button */
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(56, 189, 248, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+      }
+    }
+
+    /* Spinning loader icon */
+    @keyframes spinIcon {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* HEADER */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeSlideDown 0.8s ease-out forwards;
+    }
+
+    .floating-pill {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* =========================================================
+       2. BUTTONS: TRANSFORMS + TRANSITIONS + KEYFRAMES
+       ========================================================= */
+    .button-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Button 1: Lift (translateY) + Scale + Keyframe Pulse */
+    .btn-primary {
+      padding: 0.8rem 1.6rem;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      animation: pulseGlow 2.2s infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.04);
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Button 2: Sliding Fill Background + Arrow Translate */
+    .btn-slide {
+      position: relative;
+      padding: 0.8rem 1.6rem;
+      background-color: transparent;
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid #475569;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .btn-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      transform: translateX(-101%);
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-slide:hover {
+      color: #0f172a;
+      border-color: #f8fafc;
+    }
+
+    .btn-slide:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-slide .arrow {
+      display: inline-block;
+      margin-left: 0.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-slide:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    /* Button 3: Skew & Rotate Micro-interaction */
+    .btn-tilt {
+      padding: 0.8rem 1.6rem;
+      background-color: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-tilt:hover {
+      background-color: #334155;
+      transform: rotate(-2deg) scale(1.03);
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #38bdf8;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spinIcon 1s linear infinite;
+    }
+
+    /* =========================================================
+       3. IMAGE GALLERY: TRANSFORMS + SMOOTH TRANSITIONS
+       ========================================================= */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .image-card {
+      position: relative;
+      height: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .image-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 36px rgba(2, 132, 199, 0.25);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 0.55s ease;
+    }
+
+    /* Effect 1: Smooth Zoom + Slight Tilt on Image Hover */
+    .card-zoom:hover img {
+      transform: scale(1.12) rotate(1.5deg);
+      filter: brightness(0.8);
+    }
+
+    /* Effect 2: Pan / TranslateX Shift on Image Hover */
+    .card-pan img {
+      transform: scale(1.15) translateX(-4%);
+    }
+
+    .card-pan:hover img {
+      transform: scale(1.15) translateX(4%);
+      filter: brightness(0.8);
+    }
+
+    /* Effect 3: Grayscale-to-Color + Zoom */
+    .card-color img {
+      filter: grayscale(100%);
+    }
+
+    .card-color:hover img {
+      filter: grayscale(0%) brightness(0.85);
+      transform: scale(1.08);
+    }
+
+    /* Caption Overlay sliding up via Transform & Transition */
+    .caption-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+      transform: translateY(35%);
+      transition: transform 0.35s ease;
+    }
+
+    .image-card:hover .caption-overlay {
+      transform: translateY(0);
+    }
+
+    .caption-overlay h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .caption-overlay p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      opacity: 0;
+      transition: opacity 0.35s ease 0.08s;
+    }
+
+    .image-card:hover .caption-overlay p {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <!-- Hero Section -->
+    <header class="hero">
+      <span class="floating-pill">PURE CSS MOTION</span>
+      <h1>Transforms, Transitions &amp; Keyframes</h1>
+      <p>
+        Hover over the buttons and photography cards below to see hardware-accelerated CSS motion in action—with zero JavaScript.
+      </p>
+
+      <!-- Interactive Buttons -->
+      <div class="button-bar">
+        <button class="btn-primary">Pulse &amp; Spring Lift</button>
+        <button class="btn-slide">Slide Fill <span class="arrow">&rarr;</span></button>
+        <button class="btn-tilt"><span class="spinner"></span> Tilt &amp; Spin</button>
+      </div>
+    </header>
+
+    <!-- Interactive Image Cards -->
+    <section class="gallery">
+      <!-- Card 1 -->
+      <article class="image-card card-zoom">
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+          alt="Yosemite Valley Landscape"
+        />
+        <div class="caption-overlay">
+          <h2>Scale &amp; Rotate Zoom</h2>
+          <p>Applies <code>transform: scale(1.12) rotate(1.5deg)</code> with a smooth 0.55s cubic-bezier transition.</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="image-card card-pan">
+        <img
+          src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80"
+          alt="Mountain Sunrise"
+        />
+        <div class="caption-overlay">
+          <h2>Horizontal Pan Shift</h2>
+          <p>Uses <code>translateX()</code> inside an <code>overflow: hidden</code> frame to create a cinematic camera pan.</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="image-card card-color">
+        <img
+          src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80"
+          alt="Ocean Waves"
+        />
+        <div class="caption-overlay">
+          <h2>Filter + Scale Reveal</h2>
+          <p>Transitions <code>grayscale(100%)</code> to full color while lifting the caption via <code>translateY(0)</code>.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+</body>
+</html>
