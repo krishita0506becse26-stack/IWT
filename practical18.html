@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap Grid &amp; Utilities Web Page Layout</title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-light text-dark">
+
+  <!-- 1. NAVBAR (Flex, Spacing, Background & Typography Utilities) -->
+  <header class="bg-dark text-white py-3 shadow-sm">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <a href="#" class="text-white text-decoration-none fs-4 fw-bold">
+        Nova<span class="text-info">Grid</span>
+      </a>
+      <nav class="d-flex gap-3">
+        <a href="#" class="text-light text-decoration-none">Home</a>
+        <a href="#" class="text-light text-decoration-none">Features</a>
+        <a href="#" class="text-light text-decoration-none">Pricing</a>
+        <a href="#" class="btn btn-info btn-sm fw-semibold px-3">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER (Container, Row, Responsive Columns & Spacing Utilities) -->
+  <section class="bg-white border-bottom py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">
+            BOOTSTRAP 5 LAYOUT
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Build Responsive Layouts Fast with Grid &amp; Utilities
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Combine Bootstrap’s 12-column flexbox grid with spacing, color, border, and display utility classes—without writing custom CSS.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary btn-lg px-4">Get Started</button>
+            <button class="btn btn-outline-secondary btn-lg px-4">Learn More</button>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="p-4 bg-primary text-white rounded-4 shadow">
+            <h2 class="h4 fw-bold mb-2">12-Column Grid Summary</h2>
+            <p class="small mb-3 opacity-75">
+              This hero splits into <code>col-lg-7</code> and <code>col-lg-5</code> on large screens and stacks automatically (<code>col-12</code>) on mobile.
+            </p>
+            <div class="row g-2 text-center fw-semibold small">
+              <div class="col-4"><div class="bg-white text-primary rounded py-2">4 cols</div></div>
+              <div class="col-4"><div class="bg-white text-primary rounded py-2">4 cols</div></div>
+              <div class="col-4"><div class="bg-white text-primary rounded py-2">4 cols</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN CONTENT + SIDEBAR (Asymmetric 8 / 4 Grid Split) -->
+  <main class="container my-5">
+    <div class="row g-4">
+
+      <!-- Left 8 Columns: Feature Cards Grid -->
+      <section class="col-12 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 fw-bold mb-0">Featured Services</h2>
+          <span class="text-muted small">3-Column Responsive Sub-Grid</span>
+        </div>
+
+        <div class="row g-3">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge text-bg-success mb-2">Fast</span>
+                <h3 class="h5 fw-bold">Utility Classes</h3>
+                <p class="text-muted small">
+                  Control margin (<code>m-*</code>), padding (<code>p-*</code>), and alignment directly in HTML.
+                </p>
+              </div>
+              <a href="#" class="text-primary fw-semibold text-decoration-none small mt-2">Explore &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-12 col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge text-bg-warning mb-2">Fluid</span>
+                <h3 class="h5 fw-bold">Responsive Grid</h3>
+                <p class="text-muted small">
+                  Use <code>col-12</code>, <code>col-md-4</code>, and <code>col-lg-8</code> to adapt across breakpoints.
+                </p>
+              </div>
+              <a href="#" class="text-primary fw-semibold text-decoration-none small mt-2">Explore &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-12 col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge text-bg-info mb-2">Clean</span>
+                <h3 class="h5 fw-bold">Flex &amp; Shadows</h3>
+                <p class="text-muted small">
+                  Pair <code>d-flex</code>, <code>gap-3</code>, <code>rounded-3</code>, and <code>shadow-sm</code> for polished UI.
+                </p>
+              </div>
+              <a href="#" class="text-primary fw-semibold text-decoration-none small mt-2">Explore &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 4 Columns: Sidebar Panel -->
+      <aside class="col-12 col-lg-4">
+        <div class="p-4 bg-white border rounded-3 shadow-sm">
+          <h2 class="h5 fw-bold border-bottom pb-2 mb-3">Quick Updates</h2>
+          <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small">
+            <li class="pb-2 border-bottom">
+              <strong class="d-block text-dark">Grid Gutters (<code>g-4</code>)</strong>
+              <span class="text-muted">Applies uniform horizontal and vertical spacing between columns.</span>
+            </li>
+            <li class="pb-2 border-bottom">
+              <strong class="d-block text-dark">Equal Height Cards (<code>h-100</code>)</strong>
+              <span class="text-muted">Stretches cards inside a row to match the tallest sibling.</span>
+            </li>
+            <li>
+              <strong class="d-block text-dark">Zero Custom CSS</strong>
+              <span class="text-muted">100% styled via Bootstrap 5 CDN classes.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="bg-dark text-secondary py-4 mt-5">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+      <span>&copy; 2026 NovaGrid. Built with Bootstrap 5.</span>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-secondary text-decoration-none">Privacy</a>
+        <a href="#" class="text-secondary text-decoration-none">Terms</a>
+        <a href="#" class="text-secondary text-decoration-none">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
