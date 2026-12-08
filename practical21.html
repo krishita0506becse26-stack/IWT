@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechFest 2026 — Annual College Symposium</title>
+
+  <!-- 1. CRITICAL CSS INLINED FOR INSTANT FIRST PAINT -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1e293b; line-height: 1.6; }
+    .hero { background: #0f172a; color: #fff; padding: 2rem 1rem; text-align: center; }
+    .hero img, .event-card img, video { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+    .container { width: 92%; max-width: 1100px; margin: 2rem auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  </style>
+
+  <!-- 2. COMBINED & MINIFIED NON-CRITICAL CSS LOADED NON-BLOCKING -->
+  <link rel="stylesheet" href="assets/bundle.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="assets/bundle.min.css" /></noscript>
+</head>
+<body>
+
+  <!-- Above-the-Fold Hero: Eager loading + high fetchpriority + explicit dimensions -->
+  <header class="hero">
+    <h1>TechFest 2026 — Annual College Event</h1>
+    <p>Workshops, Hackathons &amp; Cultural Nights &bull; March 18–20</p>
+    <picture>
+      <source
+        type="image/avif"
+        srcset="hero-480.avif 480w, hero-960.avif 960w, hero-1440.avif 1440w"
+        sizes="(max-width: 600px) 92vw, 1100px"
+      />
+      <img
+        src="hero-960.webp"
+        srcset="hero-480.webp 480w, hero-960.webp 960w, hero-1440.webp 1440w"
+        sizes="(max-width: 600px) 92vw, 1100px"
+        alt="Students participating in TechFest 2026"
+        width="1100"
+        height="450"
+        fetchpriority="high"
+      />
+    </picture>
+  </header>
+
+  <main class="container">
+    <!-- Below-the-Fold Event Gallery: Lazy-loaded WebP images -->
+    <section class="grid" aria-label="Event Highlights">
+      <article class="event-card">
+        <img
+          src="hackathon.webp"
+          alt="24-hour coding hackathon"
+          width="400"
+          height="260"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2>24-Hour Hackathon</h2>
+        <p>Build real-world prototypes with campus mentors.</p>
+      </article>
+
+      <article class="event-card">
+        <img
+          src="robotics.webp"
+          alt="Autonomous robotics arena"
+          width="400"
+          height="260"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2>RoboWars Arena</h2>
+        <p>Compete in custom-built autonomous rover challenges.</p>
+      </article>
+    </section>
+
+    <!-- Optimized Media: Poster preview + preload="none" to save bandwidth -->
+    <section style="margin-top: 2.5rem;">
+      <h2>2025 Event Aftermovie</h2>
+      <video
+        controls
+        preload="none"
+        poster="aftermovie-poster.webp"
+        width="1100"
+        height="618"
+      >
+        <source src="aftermovie.webm" type="video/webm" />
+        <source src="aftermovie.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+    </section>
+  </main>
+
+</body>
+</html>
