@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Food Catalogue — CSS Flexbox</title>
+  <style>
+    /* Reset & Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+      line-height: 1.5;
+    }
+
+    /* 1. ALIGNMENT & SPACING: Header Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between; /* Pushes brand & nav to opposite ends */
+      align-items: center;            /* Vertically centers items */
+      flex-wrap: wrap;                /* Wraps cleanly on small phones */
+      gap: 1rem;
+      padding: 1rem 5%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #e63946;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;                   /* Consistent spacing between links */
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #495057;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-title {
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+    }
+
+    /* 2. WRAPPING & SPACING: Catalogue Grid */
+    .catalogue {
+      display: flex;
+      flex-wrap: wrap;                /* Allows cards to wrap onto new rows */
+      justify-content: center;        /* Centers incomplete final rows */
+      gap: 1.5rem;                    /* Uniform row and column spacing */
+    }
+
+    /* 3. SIZING & NESTED FLEXBOX: Food Cards */
+    .food-card {
+      /* flex: <flex-grow> <flex-shrink> <flex-basis> */
+      flex: 1 1 280px;                /* Grow to fill row, shrink if needed, min 280px */
+      max-width: 360px;               /* Prevents single cards from stretching too wide */
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+      /* Vertical Flexbox inside each card */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background-color: #dee2e6;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      flex-grow: 1;                   /* Expands body so footers align across rows */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* Pushes price/button row to the bottom */
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .food-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background-color: #ffe3e3;
+      color: #c92a2a;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .food-desc {
+      font-size: 0.92rem;
+      color: #6c757d;
+      margin-bottom: 1.25rem;
+    }
+
+    /* 4. ALIGNMENT: Card Footer */
+    .card-footer {
+      display: flex;
+      justify-content: space-between; /* Price on left, button on right */
+      align-items: center;            /* Vertically aligned */
+      padding-top: 0.75rem;
+      border-top: 1px solid #f1f3f5;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2b8a3e;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #e63946;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #d62828;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="brand">BistroBox</div>
+    <ul class="nav-links">
+      <li><a href="#">All</a></li>
+      <li><a href="#">Mains</a></li>
+      <li><a href="#">Bowls</a></li>
+      <li><a href="#">Desserts</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Catalogue -->
+  <main class="container">
+    <h1 class="section-title">Menu Catalogue</h1>
+
+    <section class="catalogue">
+      <!-- Card 1 -->
+      <article class="food-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Margherita Pizza" />
+        <div class="card-body">
+          <div>
+            <div class="card-header">
+              <h2 class="food-title">Wood-Fired Margherita</h2>
+              <span class="badge">Popular</span>
+            </div>
+            <p class="food-desc">San Marzano tomato sauce, fresh buffalo mozzarella, basil, and cold-pressed olive oil.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$14.50</span>
+            <button class="btn">Add to Order</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="food-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Harvest Poke Bowl" />
+        <div class="card-body">
+          <div>
+            <div class="card-header">
+              <h2 class="food-title">Avocado &amp; Quinoa Bowl</h2>
+              <span class="badge">Vegan</span>
+            </div>
+            <p class="food-desc">Tri-color quinoa, roasted sweet potato, Hass avocado, edamame, and sesame-ginger dressing.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$13.00</span>
+            <button class="btn">Add to Order</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="food-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Smash Burger" />
+        <div class="card-body">
+          <div>
+            <div class="card-header">
+              <h2 class="food-title">Truffle Smash Burger</h2>
+              <span class="badge">Chef's Pick</span>
+            </div>
+            <p class="food-desc">Double aged-beef patties, melted gruyere, caramelized shallots, and black truffle aioli on brioche.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$16.25</span>
+            <button class="btn">Add to Order</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="food-card">
+        <img class="food-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Berry Tart" />
+        <div class="card-body">
+          <div>
+            <div class="card-header">
+              <h2 class="food-title">Glazed Berry Pastry</h2>
+              <span class="badge">Sweet</span>
+            </div>
+            <p class="food-desc">Flaky butter puff pastry filled with vanilla bean custard and topped with seasonal berries.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$7.50</span>
+            <button class="btn">Add to Order</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
