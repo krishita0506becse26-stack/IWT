@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive News Portal</title>
+  <style>
+    /* 1. RELATIVE UNITS & FLUID BASE
+       1rem = 16px on standard screens; scales cleanly with user settings */
+    :root {
+      font-size: 100%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #f8f9fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* FLUID TYPOGRAPHY USING clamp(min, preferred_vw, max) */
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      line-height: 1.3;
+    }
+
+    /* HEADER & NAVIGATION (Mobile-First: Stacked) */
+    .site-header {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 1rem 4vw;                 /* vw scales horizontal padding with viewport */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      list-style: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .nav-list a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    /* MAIN PAGE CONTAINER (Percentage + Max-Width in rem) */
+    .portal-wrapper {
+      width: 92%;                        /* Relative percentage width on small screens */
+      max-width: 75rem;                  /* Caps at 1200px (75 * 16px) on large monitors */
+      margin: 1.5rem auto;
+    }
+
+    /* MOBILE-FIRST GRID (Default: 1 Column for Mobile Phones < 48em / 768px) */
+    .news-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .lead-story,
+    .article-card,
+    .trending-sidebar {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .story-image {
+      width: 100%;
+      height: 32vh;                      /* Viewport height unit for responsive banner sizing */
+      min-height: 12rem;
+      max-height: 22rem;
+      object-fit: cover;
+      border-radius: 0.375rem;
+      margin-bottom: 1rem;
+      background-color: #d1d5db;
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #b91c1c;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-top: 0.6rem;
+    }
+
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .trending-sidebar h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.1rem;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .trending-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .trending-list li {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* =========================================================
+       2. TABLET BREAKPOINT: 48em (768px)
+       ========================================================= */
+    @media (min-width: 48em) {
+      .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      /* Secondary articles shift from 1 column to 2 columns */
+      .secondary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* =========================================================
+       3. DESKTOP BREAKPOINT: 64em (1024px)
+       ========================================================= */
+    @media (min-width: 64em) {
+      /* Main layout splits into 2/3 primary news column & 1/3 sidebar */
+      .news-layout {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+
+      .trending-sidebar {
+        position: sticky;
+        top: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="logo">The Daily Chronicle</div>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#">World</a></li>
+        <li><a href="#">Technology</a></li>
+        <li><a href="#">Economy</a></li>
+        <li><a href="#">Science</a></li>
+        <li><a href="#">Culture</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main News Portal Content -->
+  <main class="portal-wrapper">
+    <div class="news-layout">
+
+      <!-- Primary Stories Column -->
+      <section>
+        <!-- Lead Hero Story -->
+        <article class="lead-story">
+          <img
+            class="story-image"
+            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80"
+            alt="Global summit conference hall"
+          />
+          <span class="category-tag">Global Economy</span>
+          <h1>Central Banks Signal Coordinated Shift as Inflation Eases Across Major Markets</h1>
+          <p class="summary">
+            Policymakers indicated a gradual recalibration of interest rate frameworks following three consecutive quarters of stabilizing supply chains and energy prices.
+          </p>
+        </article>
+
+        <!-- Secondary Stories Grid -->
+        <div class="secondary-grid">
+          <article class="article-card">
+            <span class="category-tag">Technology</span>
+            <h2>Next-Generation Grid Batteries Cut Solar Storage Costs by 40%</h2>
+            <p class="summary">
+              Utility operators are deploying iron-air storage facilities to bridge multi-day renewable energy gaps.
+            </p>
+          </article>
+
+          <article class="article-card">
+            <span class="category-tag">Science</span>
+            <h2>Deep-Ocean Mapping Mission Uncovers Uncharted Seamount Ecosystem</h2>
+            <p class="summary">
+              Autonomous submersibles documented dozens of previously unknown marine species along the mid-ocean ridge.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Trending Sidebar -->
+      <aside class="trending-sidebar">
+        <h3>Most Read</h3>
+        <ul class="trending-list">
+          <li><strong>1.</strong> High-Speed Rail Corridor Receives Final Environmental Clearance</li>
+          <li><strong>2.</strong> Why Urban Planners Are Turning Vacant Office Towers into Vertical Farms</li>
+          <li><strong>3.</strong> Quarterly Semiconductor Output Reaches Record Capacity</li>
+          <li><strong>4.</strong> Historic Library Digitizes 50,000 Rare Architectural Blueprints</li>
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+</body>
+</html>
