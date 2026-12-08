@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Box Model Card Layout</title>
+  <style>
+    /* 1. CSS BOX-SIZING
+       Includes padding and borders inside the declared width and height */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 2. BACKGROUNDS (Page Canvas) */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #eef2f6;
+      color: #1e293b;
+      padding: 3rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* 3. CARD CONTAINER: Width, Height, Border, Background, Padding */
+    .card {
+      width: 340px;                       /* Exact outer width thanks to border-box */
+      min-height: 440px;                  /* Minimum vertical footprint */
+      background-color: #ffffff;          /* Clean card surface background */
+      border: 2px solid #cbd5e1;          /* Crisp outer border */
+      border-radius: 16px;                /* Rounded border corners */
+      padding: 20px;                      /* Inner breathing room around content */
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 4. CARD HEADER / IMAGE AREA: Width, Height, Background, Border */
+    .card-banner {
+      width: 100%;                        /* Fills the padded inner width (300px) */
+      height: 160px;                      /* Fixed visual height */
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* 5. CARD BODY: Padding & Spacing */
+    .card-content {
+      padding: 18px 4px;                  /* Vertical & subtle horizontal padding */
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .card-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #475569;
+    }
+
+    /* 6. CARD FOOTER: Top Border, Padding, and Button Sizing */
+    .card-footer {
+      border-top: 1px solid #e2e8f0;      /* Divider border */
+      padding-top: 16px;                  /* Space below the divider */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .btn {
+      width: 130px;                       /* Explicit button width */
+      height: 40px;                       /* Explicit button height */
+      padding: 0 16px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: 2px solid #1d4ed8;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <article class="card">
+    <div>
+      <!-- Top Visual Banner -->
+      <div class="card-banner">
+        <span class="badge">FEATURED COURSE</span>
+      </div>
+
+      <!-- Middle Text Content -->
+      <div class="card-content">
+        <h2 class="card-title">CSS Box Model Mastery</h2>
+        <p class="card-text">
+          Learn how width, height, padding, borders, and box-sizing work together to create predictable, pixel-accurate UI components.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="card-footer">
+      <span class="price">$29.00</span>
+      <button class="btn">Enroll Now</button>
+    </div>
+  </article>
+
+</body>
+</html>
