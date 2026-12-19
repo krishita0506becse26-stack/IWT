@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of a 1st-year CSE student showcasing IWT practicals and projects.">
+    <title>Krishita | CSE Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Accessibility: Skip Link for Keyboard Users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="logo">DevPortfolio.</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Landmark -->
+    <main id="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <h1 id="hero-heading">Hi, I'm <span class="highlight">Krishita</span></h1>
+            <p>1st Year Computer Science &amp; Engineering Student</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <p>
+                I am a passionate first-year CSE student exploring web technologies,
+                programming fundamentals, and responsive design. This website is maintained
+                as part of my IWT laboratory practicals.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="container" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <ul class="skills-grid">
+                <li class="skill-card">HTML5 &amp; Semantic Web</li>
+                <li class="skill-card">CSS3 &amp; Flexbox/Grid</li>
+                <li class="skill-card">C / C++ Programming</li>
+                <li class="skill-card">Git &amp; GitHub Pages</li>
+            </ul>
+        </section>
+
+        <!-- Projects Section (Updated content & fixed links) -->
+        <section id="projects" class="container" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">IWT Projects</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h3>Personal Portfolio</h3>
+                    <p>A responsive static website deployed on GitHub Pages for Practical 21.</p>
+                    <a href="https://github.com/krishita0506becse26-stack/IWT" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+                <article class="project-card">
+                    <h3>Website Maintenance</h3>
+                    <p>Updated semantic HTML, fixed broken links, and improved accessibility and contrast.</p>
+                    <a href="#contact">Contact for Feedback</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Get In Touch</h2>
+            <p>Feel free to reach out for collaborations or coursework discussions.</p>
+            <a href="mailto:krishita@example.com" class="btn">Email Me</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Krishita. Maintained with valid HTML5 &amp; CSS3.</p>
+    </footer>
+
+</body>
+</html>
